@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Short Random App</title>
+</head>
+<body style="display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#eef">
+  <button id="b" style="font-size:2rem;padding:1rem 2rem">0</button>
+  <script>
+    const b = document.getElementById('b');
+    let intervalId = 0;
+    const rand = () => Math.floor(Math.random() * 100) + 1;
+
+    function stop() {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = 0;
+      }
+    }
+
+    function start() {
+      stop();
+      intervalId = window.setInterval(() => {
+        b.textContent = rand();
+      }, 300);
+    }
+
+    b.onclick = () => {
+      const value = rand();
+      b.textContent = value;
+      if (value % 2 === 0) {
+        start();
+      } else {
+        stop();
+      }
+    };
+
+    b.textContent = rand();
+  </script>
+</body>
+</html>
